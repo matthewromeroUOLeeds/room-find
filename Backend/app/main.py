@@ -1,7 +1,7 @@
 import json
-from dijkstra import dijkstra
-from load_navigation import load_navigation
-from routing import routing
+from app.dijkstra import dijkstra
+from app.load_navigation import load_navigation
+from app.routing import routing
 
 def main():
     nodes_by_id, adjacency_list = load_navigation()

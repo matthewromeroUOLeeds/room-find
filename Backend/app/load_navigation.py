@@ -1,10 +1,14 @@
 import json
+from pathlib import Path
 
-def load_navigation():
-    with open("../../Data/Buildings/Test_Building/navigation.json") as json_file:
+def load_navigation(building_id):
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    BUILDING_JSON = PROJECT_ROOT / "Data" / "Buildings" / f"{building_id}" / "navigation.json"
+
+    with open(BUILDING_JSON) as json_file:
         json_data = json.load(json_file)
 
-
+    print(json_data)
     nodes_by_id = {str(node["id"]): node for node in json_data["nodes"]}
     adjacency_list = {str(node["id"]): [] for node in json_data["nodes"]}
 
