@@ -1,0 +1,98 @@
+{
+  "building_id": "cross_hall",
+  "nodes": [
+    {
+      "id": "entrance_01",
+      "type": "entrance",
+      "floor": "ground",
+      "x": 0,
+      "y": 9
+    },
+    {
+      "id": "entrance_02",
+      "type": "entrance",
+      "floor": "ground",
+      "x": 18,
+      "y": 9
+    },
+    {
+      "id": "corridor_west",
+      "type": "corridor",
+      "floor": "ground",
+      "x": 3.75,
+      "y": 9
+    },
+    {
+      "id": "corridor_centre",
+      "type": "corridor",
+      "floor": "ground",
+      "x": 9,
+      "y": 9
+    },
+    {
+      "id": "corridor_east",
+      "type": "corridor",
+      "floor": "ground",
+      "x": 14.25,
+      "y": 9
+    },
+    {
+      "id": "corridor_north",
+      "type": "corridor",
+      "floor": "ground",
+      "x": 9,
+      "y": 3.75
+    },
+    {
+      "id": "corridor_south",
+      "type": "corridor",
+      "floor": "ground",
+      "x": 9,
+      "y": 14.25
+    },
+    {
+      "id": "room_01",
+      "type": "door",
+      "floor": "ground",
+      "room_id": "room_01",
+      "x": 7.5,
+      "y": 3.75
+    },
+    {
+      "id": "room_02",
+      "type": "door",
+      "floor": "ground",
+      "room_id": "room_02",
+      "x": 14.25,
+      "y": 7.5
+    },
+    {
+      "id": "room_03",
+      "type": "door",
+      "floor": "ground",
+      "room_id": "room_03",
+      "x": 3.75,
+      "y": 10.5
+    },
+    {
+      "id": "room_04",
+      "type": "door",
+      "floor": "ground",
+      "room_id": "room_04",
+      "x": 10.5,
+      "y": 14.25
+    }
+  ],
+  "edges": [
+    { "from": "entrance_01", "to": "corridor_west" },
+    { "from": "corridor_west", "to": "corridor_centre" },
+    { "from": "corridor_centre", "to": "corridor_east" },
+    { "from": "corridor_east", "to": "entrance_02" },
+    { "from": "corridor_centre", "to": "corridor_north" },
+    { "from": "corridor_centre", "to": "corridor_south" },
+    { "from": "corridor_north", "to": "room_01" },
+    { "from": "corridor_east", "to": "room_02" },
+    { "from": "corridor_west", "to": "room_03" },
+    { "from": "corridor_south", "to": "room_04" }
+  ]
+}
