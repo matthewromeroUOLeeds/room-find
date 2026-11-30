@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import math
 
 def load_navigation(building_id):
     PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -19,7 +20,19 @@ def load_navigation(building_id):
         from_node = nodes_by_id[from_id]
         to_node = nodes_by_id[to_id]
 
-        weight = abs(from_node["x"] - to_node["x"] + from_node["y"] - to_node["y"])
+        if "weight" in edge:
+            weight = edge["weight"]
+        else:
+            if from_node["floor"] != to_node["floor"]:
+                raise ValueError("Inter-floor edges require a specific weight")
+
+        weight = math.hypot(
+            from_node["x"] - to_node["x"],
+            from_node["y"] - to_node["y"],
+        )
+
+        if not math.isfinite(weight) or weight < 0:
+            raise ValueError("Edge weights must be finite and non-negative")
 
         adjacency_list[from_id].append({"to": to_id, "weight": weight})
         adjacency_list[to_id].append({"to": from_id, "weight": weight})

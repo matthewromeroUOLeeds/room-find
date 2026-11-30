@@ -48,6 +48,13 @@ export type DoorGeometry = {
     orientation: Orientation,
 }
 
+export type ConnectorGeometry = {
+    connector_id: string,
+    name: string,
+    connector_points: Point[],
+    access_position: Point,
+}
+
 //Floor geometry is the shape of the floor, including the outline, corridors, rooms, entrances, and doors
 export type FloorGeometry = {
     floor_id: string,
@@ -59,6 +66,8 @@ export type FloorGeometry = {
     rooms: RoomGeometry[],
     entrances: EntranceGeometry[],
     doors: DoorGeometry[],
+    stairs: ConnectorGeometry[],
+    lifts: ConnectorGeometry[],
 }
 
 //A navigation node is a point a route can pass through. Coordinates use the same space as FloorGeometry.
@@ -83,3 +92,22 @@ export type NavigationGraph = {
     nodes: NavigationNode[],
     edges: NavigationEdge[],
 }
+
+
+//Route Types
+export type RouteSegment = {
+  floor_id: string;
+  points: Point[];
+};
+
+export type RouteTransition = {
+  kind: "stairs" | "lift";
+  connector_id: string;
+  from_floor: string;
+  to_floor: string;
+};
+
+export type RouteResponse = {
+  segments: RouteSegment[];
+  transitions: RouteTransition[];
+};

@@ -4,6 +4,7 @@ import heapq
 def dijkstra(adjacency_list, entrance, room_id):
 
     distances = {node : float("inf")  for node in adjacency_list}
+    distances[entrance] = 0
     previous = {node : None for node in adjacency_list}
 
     visited = set()

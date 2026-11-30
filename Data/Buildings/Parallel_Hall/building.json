@@ -1,0 +1,128 @@
+{
+  "id": "parallel_hall",
+  "name": "Parallel Hall",
+  "floors": [
+    {
+      "id": "ground",
+      "name": "Ground Floor"
+    },
+    {
+      "id": "first",
+      "name": "First Floor"
+    },
+    {
+      "id": "second",
+      "name": "Second Floor"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room_001",
+      "name": "Room 001",
+      "floor": "ground"
+    },
+    {
+      "id": "room_002",
+      "name": "Room 002",
+      "floor": "ground"
+    },
+    {
+      "id": "room_003",
+      "name": "Room 003",
+      "floor": "ground"
+    },
+    {
+      "id": "room_004",
+      "name": "Room 004",
+      "floor": "ground"
+    },
+    {
+      "id": "room_005",
+      "name": "Room 005",
+      "floor": "ground"
+    },
+    {
+      "id": "room_006",
+      "name": "Room 006",
+      "floor": "ground"
+    },
+    {
+      "id": "room_101",
+      "name": "Room 101",
+      "floor": "first"
+    },
+    {
+      "id": "room_102",
+      "name": "Room 102",
+      "floor": "first"
+    },
+    {
+      "id": "room_103",
+      "name": "Room 103",
+      "floor": "first"
+    },
+    {
+      "id": "room_104",
+      "name": "Room 104",
+      "floor": "first"
+    },
+    {
+      "id": "room_105",
+      "name": "Room 105",
+      "floor": "first"
+    },
+    {
+      "id": "room_106",
+      "name": "Room 106",
+      "floor": "first"
+    },
+    {
+      "id": "room_201",
+      "name": "Room 201",
+      "floor": "second"
+    },
+    {
+      "id": "room_202",
+      "name": "Room 202",
+      "floor": "second"
+    },
+    {
+      "id": "room_203",
+      "name": "Room 203",
+      "floor": "second"
+    },
+    {
+      "id": "room_204",
+      "name": "Room 204",
+      "floor": "second"
+    },
+    {
+      "id": "room_205",
+      "name": "Room 205",
+      "floor": "second"
+    },
+    {
+      "id": "room_206",
+      "name": "Room 206",
+      "floor": "second"
+    }
+  ],
+  "entrances": [
+    {
+      "id": "entrance_01",
+      "name": "Ground West Entrance",
+      "floor": "ground"
+    },
+    {
+      "id": "entrance_02",
+      "name": "Ground East Entrance",
+      "floor": "ground"
+    },
+    {
+      "id": "entrance_03",
+      "name": "Upper Walkway Entrance",
+      "floor": "second"
+    }
+  ]
+}
+

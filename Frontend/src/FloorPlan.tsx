@@ -13,7 +13,7 @@ function openingEnds(point: Point, orientation: Orientation, length = 1) {
 //children are drawn on top of the floorplan, in floorplan coordinates (e.g. a navigation overlay)
 //highlightRoomId shades one room, e.g. the destination of the current route
 export default function FloorPlan({geometry, highlightRoomId, children}: {geometry: FloorGeometry, highlightRoomId?: string | undefined, children?: ReactNode}) {
-    const { width, height, outline, rooms, corridors, doors, entrances } = geometry
+    const { width, height, outline, rooms, corridors, doors, entrances, stairs, lifts } = geometry
 
 
     const [out_p1, out_p2, out_p3, out_p4] = outline
@@ -62,6 +62,44 @@ export default function FloorPlan({geometry, highlightRoomId, children}: {geomet
         }
     })
 
+    const stairs_geometry = stairs.map((stair) => {
+        return ( 
+        <polygon
+            key={stair.connector_id}
+            points={stair.connector_points.map(({ x, y }) => `${x},${y}`).join(" ")}
+            fill="#fef3c7"
+            stroke="#92400e"
+            strokeWidth={0.1}
+        >
+            <title>{stair.name}</title>
+        </polygon>)
+    })
+
+    const lifts_geometry = lifts.map((lift) => {
+        return(
+        <polygon
+            key={lift.connector_id}
+            points={lift.connector_points.map(({ x, y }) => `${x},${y}`).join(" ")}
+            fill="#DBEAFE"
+            stroke="#1D4ED8"
+            strokeWidth={0.1}
+        >
+        <title>{lift.name}</title>
+        </polygon>
+        )
+    })
+
+const connector_openings = [...stairs, ...lifts].map((connector) => {
+  return (
+    <line
+      key={`opening-${connector.connector_id}`}
+      {...openingEnds(connector.access_position, "horizontal")}
+      stroke="blue"
+      strokeWidth={0.2}
+      strokeLinecap="butt"
+    />
+  );
+});
     
 
     return (
@@ -73,6 +111,9 @@ export default function FloorPlan({geometry, highlightRoomId, children}: {geomet
             {door_geometry}
             {entrance_geometry}
             {entrance_labels}
+            {stairs_geometry}
+            {lifts_geometry}
+            {connector_openings}
             {children}
         </svg>
     )
