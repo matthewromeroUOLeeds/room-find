@@ -1,0 +1,1142 @@
+[
+  {
+    "floor_id": "ground",
+    "width": 60,
+    "height": 30,
+    "outline": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 60,
+        "y": 0
+      },
+      {
+        "x": 60,
+        "y": 30
+      },
+      {
+        "x": 0,
+        "y": 30
+      }
+    ],
+    "corridors": [
+      {
+        "id": "corridor_ground",
+        "points": [
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 60,
+            "y": 6
+          },
+          {
+            "x": 60,
+            "y": 9
+          },
+          {
+            "x": 31.5,
+            "y": 9
+          },
+          {
+            "x": 31.5,
+            "y": 13
+          },
+          {
+            "x": 35.5,
+            "y": 13
+          },
+          {
+            "x": 35.5,
+            "y": 21
+          },
+          {
+            "x": 60,
+            "y": 21
+          },
+          {
+            "x": 60,
+            "y": 24
+          },
+          {
+            "x": 0,
+            "y": 24
+          },
+          {
+            "x": 0,
+            "y": 21
+          },
+          {
+            "x": 28.5,
+            "y": 21
+          },
+          {
+            "x": 28.5,
+            "y": 9
+          },
+          {
+            "x": 0,
+            "y": 9
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "room_id": "room_001",
+        "room_points": [
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          }
+        ],
+        "room_label": {
+          "x": 18,
+          "y": 3
+        }
+      },
+      {
+        "room_id": "room_002",
+        "room_points": [
+          {
+            "x": 30,
+            "y": 0
+          },
+          {
+            "x": 60,
+            "y": 0
+          },
+          {
+            "x": 60,
+            "y": 6
+          },
+          {
+            "x": 30,
+            "y": 6
+          }
+        ],
+        "room_label": {
+          "x": 45.0,
+          "y": 3.0
+        }
+      },
+      {
+        "room_id": "room_003",
+        "room_points": [
+          {
+            "x": 0,
+            "y": 9
+          },
+          {
+            "x": 28.5,
+            "y": 9
+          },
+          {
+            "x": 28.5,
+            "y": 21
+          },
+          {
+            "x": 0,
+            "y": 21
+          }
+        ],
+        "room_label": {
+          "x": 14.25,
+          "y": 15.0
+        }
+      },
+      {
+        "room_id": "room_004",
+        "room_points": [
+          {
+            "x": 35.5,
+            "y": 9
+          },
+          {
+            "x": 60,
+            "y": 9
+          },
+          {
+            "x": 60,
+            "y": 21
+          },
+          {
+            "x": 35.5,
+            "y": 21
+          }
+        ],
+        "room_label": {
+          "x": 47.75,
+          "y": 15
+        }
+      },
+      {
+        "room_id": "room_005",
+        "room_points": [
+          {
+            "x": 0,
+            "y": 24
+          },
+          {
+            "x": 30,
+            "y": 24
+          },
+          {
+            "x": 30,
+            "y": 30
+          },
+          {
+            "x": 0,
+            "y": 30
+          }
+        ],
+        "room_label": {
+          "x": 15.0,
+          "y": 27.0
+        }
+      },
+      {
+        "room_id": "room_006",
+        "room_points": [
+          {
+            "x": 30,
+            "y": 24
+          },
+          {
+            "x": 54,
+            "y": 24
+          },
+          {
+            "x": 54,
+            "y": 30
+          },
+          {
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "room_label": {
+          "x": 42,
+          "y": 27
+        }
+      }
+    ],
+    "entrances": [
+      {
+        "entrance_id": "entrance_01",
+        "position": {
+          "x": 0,
+          "y": 7.5
+        },
+        "orientation": "vertical"
+      },
+      {
+        "entrance_id": "entrance_02",
+        "position": {
+          "x": 60,
+          "y": 22.5
+        },
+        "orientation": "vertical"
+      }
+    ],
+    "doors": [
+      {
+        "room_id": "room_001",
+        "position": {
+          "x": 15,
+          "y": 6
+        },
+        "orientation": "horizontal"
+      },
+      {
+        "room_id": "room_002",
+        "position": {
+          "x": 45,
+          "y": 6
+        },
+        "orientation": "horizontal"
+      },
+      {
+        "room_id": "room_003",
+        "position": {
+          "x": 28.5,
+          "y": 15
+        },
+        "orientation": "vertical"
+      },
+      {
+        "room_id": "room_004",
+        "position": {
+          "x": 35.5,
+          "y": 15
+        },
+        "orientation": "vertical"
+      },
+      {
+        "room_id": "room_005",
+        "position": {
+          "x": 15,
+          "y": 24
+        },
+        "orientation": "horizontal"
+      },
+      {
+        "room_id": "room_006",
+        "position": {
+          "x": 45,
+          "y": 24
+        },
+        "orientation": "horizontal"
+      }
+    ],
+    "stairs": [
+      {
+        "connector_id": "stair_a",
+        "name": "West Stairs",
+        "connector_points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 6
+          }
+        ],
+        "access_position": {
+          "x": 3,
+          "y": 6
+        }
+      },
+      {
+        "connector_id": "stair_b",
+        "name": "East Stairs",
+        "connector_points": [
+          {
+            "x": 54,
+            "y": 24
+          },
+          {
+            "x": 60,
+            "y": 24
+          },
+          {
+            "x": 60,
+            "y": 30
+          },
+          {
+            "x": 54,
+            "y": 30
+          }
+        ],
+        "access_position": {
+          "x": 57,
+          "y": 24
+        }
+      }
+    ],
+    "lifts": [
+      {
+        "connector_id": "lift_1",
+        "name": "Central Lift",
+        "connector_points": [
+          {
+            "x": 31.5,
+            "y": 9
+          },
+          {
+            "x": 35.5,
+            "y": 9
+          },
+          {
+            "x": 35.5,
+            "y": 13
+          },
+          {
+            "x": 31.5,
+            "y": 13
+          }
+        ],
+        "access_position": {
+          "x": 33.5,
+          "y": 9
+        }
+      }
+    ]
+  },
+  {
+    "floor_id": "first",
+    "width": 60,
+    "height": 30,
+    "outline": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 60,
+        "y": 0
+      },
+      {
+        "x": 60,
+        "y": 30
+      },
+      {
+        "x": 0,
+        "y": 30
+      }
+    ],
+    "corridors": [
+      {
+        "id": "corridor_first",
+        "points": [
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 60,
+            "y": 6
+          },
+          {
+            "x": 60,
+            "y": 9
+          },
+          {
+            "x": 31.5,
+            "y": 9
+          },
+          {
+            "x": 31.5,
+            "y": 13
+          },
+          {
+            "x": 35.5,
+            "y": 13
+          },
+          {
+            "x": 35.5,
+            "y": 21
+          },
+          {
+            "x": 60,
+            "y": 21
+          },
+          {
+            "x": 60,
+            "y": 24
+          },
+          {
+            "x": 0,
+            "y": 24
+          },
+          {
+            "x": 0,
+            "y": 21
+          },
+          {
+            "x": 28.5,
+            "y": 21
+          },
+          {
+            "x": 28.5,
+            "y": 9
+          },
+          {
+            "x": 0,
+            "y": 9
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "room_id": "room_101",
+        "room_points": [
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          }
+        ],
+        "room_label": {
+          "x": 18,
+          "y": 3
+        }
+      },
+      {
+        "room_id": "room_102",
+        "room_points": [
+          {
+            "x": 30,
+            "y": 0
+          },
+          {
+            "x": 60,
+            "y": 0
+          },
+          {
+            "x": 60,
+            "y": 6
+          },
+          {
+            "x": 30,
+            "y": 6
+          }
+        ],
+        "room_label": {
+          "x": 45.0,
+          "y": 3.0
+        }
+      },
+      {
+        "room_id": "room_103",
+        "room_points": [
+          {
+            "x": 0,
+            "y": 9
+          },
+          {
+            "x": 28.5,
+            "y": 9
+          },
+          {
+            "x": 28.5,
+            "y": 21
+          },
+          {
+            "x": 0,
+            "y": 21
+          }
+        ],
+        "room_label": {
+          "x": 14.25,
+          "y": 15.0
+        }
+      },
+      {
+        "room_id": "room_104",
+        "room_points": [
+          {
+            "x": 35.5,
+            "y": 9
+          },
+          {
+            "x": 60,
+            "y": 9
+          },
+          {
+            "x": 60,
+            "y": 21
+          },
+          {
+            "x": 35.5,
+            "y": 21
+          }
+        ],
+        "room_label": {
+          "x": 47.75,
+          "y": 15
+        }
+      },
+      {
+        "room_id": "room_105",
+        "room_points": [
+          {
+            "x": 0,
+            "y": 24
+          },
+          {
+            "x": 30,
+            "y": 24
+          },
+          {
+            "x": 30,
+            "y": 30
+          },
+          {
+            "x": 0,
+            "y": 30
+          }
+        ],
+        "room_label": {
+          "x": 15.0,
+          "y": 27.0
+        }
+      },
+      {
+        "room_id": "room_106",
+        "room_points": [
+          {
+            "x": 30,
+            "y": 24
+          },
+          {
+            "x": 54,
+            "y": 24
+          },
+          {
+            "x": 54,
+            "y": 30
+          },
+          {
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "room_label": {
+          "x": 42,
+          "y": 27
+        }
+      }
+    ],
+    "entrances": [],
+    "doors": [
+      {
+        "room_id": "room_101",
+        "position": {
+          "x": 15,
+          "y": 6
+        },
+        "orientation": "horizontal"
+      },
+      {
+        "room_id": "room_102",
+        "position": {
+          "x": 45,
+          "y": 6
+        },
+        "orientation": "horizontal"
+      },
+      {
+        "room_id": "room_103",
+        "position": {
+          "x": 28.5,
+          "y": 15
+        },
+        "orientation": "vertical"
+      },
+      {
+        "room_id": "room_104",
+        "position": {
+          "x": 35.5,
+          "y": 15
+        },
+        "orientation": "vertical"
+      },
+      {
+        "room_id": "room_105",
+        "position": {
+          "x": 15,
+          "y": 24
+        },
+        "orientation": "horizontal"
+      },
+      {
+        "room_id": "room_106",
+        "position": {
+          "x": 45,
+          "y": 24
+        },
+        "orientation": "horizontal"
+      }
+    ],
+    "stairs": [
+      {
+        "connector_id": "stair_a",
+        "name": "West Stairs",
+        "connector_points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 6
+          }
+        ],
+        "access_position": {
+          "x": 3,
+          "y": 6
+        }
+      },
+      {
+        "connector_id": "stair_b",
+        "name": "East Stairs",
+        "connector_points": [
+          {
+            "x": 54,
+            "y": 24
+          },
+          {
+            "x": 60,
+            "y": 24
+          },
+          {
+            "x": 60,
+            "y": 30
+          },
+          {
+            "x": 54,
+            "y": 30
+          }
+        ],
+        "access_position": {
+          "x": 57,
+          "y": 24
+        }
+      }
+    ],
+    "lifts": [
+      {
+        "connector_id": "lift_1",
+        "name": "Central Lift",
+        "connector_points": [
+          {
+            "x": 31.5,
+            "y": 9
+          },
+          {
+            "x": 35.5,
+            "y": 9
+          },
+          {
+            "x": 35.5,
+            "y": 13
+          },
+          {
+            "x": 31.5,
+            "y": 13
+          }
+        ],
+        "access_position": {
+          "x": 33.5,
+          "y": 9
+        }
+      }
+    ]
+  },
+  {
+    "floor_id": "second",
+    "width": 60,
+    "height": 30,
+    "outline": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 60,
+        "y": 0
+      },
+      {
+        "x": 60,
+        "y": 30
+      },
+      {
+        "x": 0,
+        "y": 30
+      }
+    ],
+    "corridors": [
+      {
+        "id": "corridor_second",
+        "points": [
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 60,
+            "y": 6
+          },
+          {
+            "x": 60,
+            "y": 9
+          },
+          {
+            "x": 31.5,
+            "y": 9
+          },
+          {
+            "x": 31.5,
+            "y": 13
+          },
+          {
+            "x": 35.5,
+            "y": 13
+          },
+          {
+            "x": 35.5,
+            "y": 21
+          },
+          {
+            "x": 60,
+            "y": 21
+          },
+          {
+            "x": 60,
+            "y": 24
+          },
+          {
+            "x": 0,
+            "y": 24
+          },
+          {
+            "x": 0,
+            "y": 21
+          },
+          {
+            "x": 28.5,
+            "y": 21
+          },
+          {
+            "x": 28.5,
+            "y": 9
+          },
+          {
+            "x": 0,
+            "y": 9
+          }
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "room_id": "room_201",
+        "room_points": [
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          }
+        ],
+        "room_label": {
+          "x": 18,
+          "y": 3
+        }
+      },
+      {
+        "room_id": "room_202",
+        "room_points": [
+          {
+            "x": 30,
+            "y": 0
+          },
+          {
+            "x": 60,
+            "y": 0
+          },
+          {
+            "x": 60,
+            "y": 6
+          },
+          {
+            "x": 30,
+            "y": 6
+          }
+        ],
+        "room_label": {
+          "x": 45.0,
+          "y": 3.0
+        }
+      },
+      {
+        "room_id": "room_203",
+        "room_points": [
+          {
+            "x": 0,
+            "y": 9
+          },
+          {
+            "x": 28.5,
+            "y": 9
+          },
+          {
+            "x": 28.5,
+            "y": 21
+          },
+          {
+            "x": 0,
+            "y": 21
+          }
+        ],
+        "room_label": {
+          "x": 14.25,
+          "y": 15.0
+        }
+      },
+      {
+        "room_id": "room_204",
+        "room_points": [
+          {
+            "x": 35.5,
+            "y": 9
+          },
+          {
+            "x": 60,
+            "y": 9
+          },
+          {
+            "x": 60,
+            "y": 21
+          },
+          {
+            "x": 35.5,
+            "y": 21
+          }
+        ],
+        "room_label": {
+          "x": 47.75,
+          "y": 15
+        }
+      },
+      {
+        "room_id": "room_205",
+        "room_points": [
+          {
+            "x": 0,
+            "y": 24
+          },
+          {
+            "x": 30,
+            "y": 24
+          },
+          {
+            "x": 30,
+            "y": 30
+          },
+          {
+            "x": 0,
+            "y": 30
+          }
+        ],
+        "room_label": {
+          "x": 15.0,
+          "y": 27.0
+        }
+      },
+      {
+        "room_id": "room_206",
+        "room_points": [
+          {
+            "x": 30,
+            "y": 24
+          },
+          {
+            "x": 54,
+            "y": 24
+          },
+          {
+            "x": 54,
+            "y": 30
+          },
+          {
+            "x": 30,
+            "y": 30
+          }
+        ],
+        "room_label": {
+          "x": 42,
+          "y": 27
+        }
+      }
+    ],
+    "entrances": [
+      {
+        "entrance_id": "entrance_03",
+        "position": {
+          "x": 0,
+          "y": 7.5
+        },
+        "orientation": "vertical"
+      }
+    ],
+    "doors": [
+      {
+        "room_id": "room_201",
+        "position": {
+          "x": 15,
+          "y": 6
+        },
+        "orientation": "horizontal"
+      },
+      {
+        "room_id": "room_202",
+        "position": {
+          "x": 45,
+          "y": 6
+        },
+        "orientation": "horizontal"
+      },
+      {
+        "room_id": "room_203",
+        "position": {
+          "x": 28.5,
+          "y": 15
+        },
+        "orientation": "vertical"
+      },
+      {
+        "room_id": "room_204",
+        "position": {
+          "x": 35.5,
+          "y": 15
+        },
+        "orientation": "vertical"
+      },
+      {
+        "room_id": "room_205",
+        "position": {
+          "x": 15,
+          "y": 24
+        },
+        "orientation": "horizontal"
+      },
+      {
+        "room_id": "room_206",
+        "position": {
+          "x": 45,
+          "y": 24
+        },
+        "orientation": "horizontal"
+      }
+    ],
+    "stairs": [
+      {
+        "connector_id": "stair_a",
+        "name": "West Stairs",
+        "connector_points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 6
+          }
+        ],
+        "access_position": {
+          "x": 3,
+          "y": 6
+        }
+      },
+      {
+        "connector_id": "stair_b",
+        "name": "East Stairs",
+        "connector_points": [
+          {
+            "x": 54,
+            "y": 24
+          },
+          {
+            "x": 60,
+            "y": 24
+          },
+          {
+            "x": 60,
+            "y": 30
+          },
+          {
+            "x": 54,
+            "y": 30
+          }
+        ],
+        "access_position": {
+          "x": 57,
+          "y": 24
+        }
+      }
+    ],
+    "lifts": [
+      {
+        "connector_id": "lift_1",
+        "name": "Central Lift",
+        "connector_points": [
+          {
+            "x": 31.5,
+            "y": 9
+          },
+          {
+            "x": 35.5,
+            "y": 9
+          },
+          {
+            "x": 35.5,
+            "y": 13
+          },
+          {
+            "x": 31.5,
+            "y": 13
+          }
+        ],
+        "access_position": {
+          "x": 33.5,
+          "y": 9
+        }
+      }
+    ]
+  }
+]
+

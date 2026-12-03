@@ -1,0 +1,109 @@
+{
+  "id": "edward_boyle_library",
+  "name": "Edward Boyle Library",
+  "floors": [
+    {
+      "id": "level_9",
+      "name": "Level 9 (Main Entrance)"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "staff_west",
+      "name": "Staff Area (West)",
+      "floor": "level_9"
+    },
+    {
+      "id": "makerspace",
+      "name": "Makerspace",
+      "floor": "level_9"
+    },
+    {
+      "id": "accessible_9_1",
+      "name": "Accessible Study Room 9.1",
+      "floor": "level_9"
+    },
+    {
+      "id": "low_sensory_pod",
+      "name": "Low Sensory Pod",
+      "floor": "level_9"
+    },
+    {
+      "id": "accessible_9_2",
+      "name": "Accessible Study Room 9.2",
+      "floor": "level_9"
+    },
+    {
+      "id": "accessible_9_3",
+      "name": "Accessible Study Room 9.3",
+      "floor": "level_9"
+    },
+    {
+      "id": "group_booth_9_4",
+      "name": "Group Booth 9.4",
+      "floor": "level_9"
+    },
+    {
+      "id": "group_booth_9_5",
+      "name": "Group Booth 9.5",
+      "floor": "level_9"
+    },
+    {
+      "id": "laptop_loans",
+      "name": "Laptop Loans",
+      "floor": "level_9"
+    },
+    {
+      "id": "toilets",
+      "name": "Toilets",
+      "floor": "level_9"
+    },
+    {
+      "id": "stairs_central",
+      "name": "Central Stairs",
+      "floor": "level_9"
+    },
+    {
+      "id": "lifts",
+      "name": "Lifts",
+      "floor": "level_9"
+    },
+    {
+      "id": "edit_room_cafe",
+      "name": "Edit Room Caf\u00e9",
+      "floor": "level_9"
+    },
+    {
+      "id": "online_meeting_9_8",
+      "name": "Online Meeting Room 9.8",
+      "floor": "level_9"
+    },
+    {
+      "id": "reception",
+      "name": "Reception & Enquiry Desk",
+      "floor": "level_9"
+    },
+    {
+      "id": "requested_items",
+      "name": "Requested Items & Print",
+      "floor": "level_9"
+    },
+    {
+      "id": "staff_east_north",
+      "name": "Staff Area (East North)",
+      "floor": "level_9"
+    },
+    {
+      "id": "staff_east_south",
+      "name": "Staff Area (East South)",
+      "floor": "level_9"
+    }
+  ],
+  "entrances": [
+    {
+      "id": "entrance_main",
+      "name": "Main Entrance (Revolving Doors)",
+      "floor": "level_9"
+    }
+  ]
+}
