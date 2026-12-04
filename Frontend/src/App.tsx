@@ -105,8 +105,6 @@ const buildingRoomOptions = selectedBuildingRooms.map(room => {
 const buildingEntranceOptions = selectedBuildingEntrances.map(entrance => {
   return <option key={entrance.id} value={entrance.id}>{entrance.name}</option>
 })
-const selectedEntranceName = selectedBuildingEntrances.find(({ id }) => id === chosenEntrance)?.name ?? ""
-const selectedRoomName = selectedBuildingRooms.find(({ id }) => id === chosenRoom)?.name ?? ""
 
 
 
@@ -237,20 +235,24 @@ const selectedConnectorGeometry = displayedTransition
 
             <div className="field">
               <label htmlFor="entrance-select">Starting point</label>
-              <input id="entrance-select" list="entrance-options" value={selectedEntranceName} placeholder="Select entrance" onChange={(event) =>{
+              <select id="entrance-select" value={chosenEntrance} onChange={(event) =>{
                 resetRoute();
-                setChosenEntrance(selectedBuildingEntrances.find(({ name }) => name === event.target.value)?.id ?? "");
-              }} />
-              <datalist id="entrance-options">{buildingEntranceOptions}</datalist>
+                setChosenEntrance(event.target.value);
+              }}>
+                <option value="">Select entrance</option>
+                {buildingEntranceOptions}
+              </select>
             </div>
 
             <div className="field">
               <label htmlFor="room-select">Destination</label>
-              <input id="room-select" list="room-options" value={selectedRoomName} placeholder="Select room" onChange={(event) => {
+              <select id="room-select" value={chosenRoom} onChange={(event) => {
                 resetRoute();
-                setChosenRoom(selectedBuildingRooms.find(({ name }) => name === event.target.value)?.id ?? "");
-              }} />
-              <datalist id="room-options">{buildingRoomOptions}</datalist>
+                setChosenRoom(event.target.value);
+              }}>
+                <option value="">Select room</option>
+                {buildingRoomOptions}
+              </select>
             </div>
 
             {hasMultipleFloors && <div className="field">
