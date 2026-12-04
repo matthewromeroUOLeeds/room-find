@@ -3,5 +3,5 @@ name = "backend"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi[standard]>=0.163.2",
+    "fastapi[standard]==0.117.1",
 ]
