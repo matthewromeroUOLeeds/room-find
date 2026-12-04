@@ -73,7 +73,7 @@ function centre(points: Point[]) {
 
 //children are drawn on top of the floorplan, in floorplan coordinates (e.g. a navigation overlay)
 //highlightRoomId shades one room, e.g. the destination of the current route
-export default function FloorPlan({geometry, highlightRoomId, highlightedConnectorId, roomNames = {}, entranceNames = {}, floorLabel, onRoomSelect, onEntranceSelect, children}: {geometry: FloorGeometry, highlightRoomId?: string | undefined, highlightedConnectorId?: string, roomNames?: Record<string, string>, entranceNames?: Record<string, string>, floorLabel?: string, onRoomSelect?: (roomId: string) => void, onEntranceSelect?: (entranceId: string) => void, children?: ReactNode}) {
+export default function FloorPlan({geometry, highlightRoomId, highlightedConnectorId, roomNames = {}, entranceNames = {}, floorLabel, onEntranceSelect, children}: {geometry: FloorGeometry, highlightRoomId?: string | undefined, highlightedConnectorId?: string, roomNames?: Record<string, string>, entranceNames?: Record<string, string>, floorLabel?: string, onEntranceSelect?: (entranceId: string) => void, children?: ReactNode}) {
     const { width, height, outline, rooms, corridors, doors, entrances, stairs, lifts } = geometry
 
 
@@ -92,7 +92,7 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
         const [p1, p2, p3, p4] = room.room_points
         const points = `${p1.x},${p1.y} ${p2.x},${p2.y} ${p3.x},${p3.y} ${p4.x},${p4.y}`
         const fill = room.room_id === highlightRoomId ? ROOM_HIGHLIGHT : "none"
-        return <polygon key={room.room_id} points={points} fill={fill} stroke="black" strokeWidth={0.1} className="map-room-hitarea" tabIndex={0} role="button" aria-label={`Select ${roomNames[room.room_id] ?? room.room_id} as destination`} onClick={() => onRoomSelect?.(room.room_id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onRoomSelect?.(room.room_id); } }}></polygon>
+        return <polygon key={room.room_id} points={points} fill={fill} stroke="black" strokeWidth={0.1}></polygon>
     })
 
     const room_labels = rooms.map((room) => {

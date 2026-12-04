@@ -354,7 +354,6 @@ const selectedConnectorGeometry = displayedTransition
                 floorLabel={selectedFloorName}
                 roomNames={Object.fromEntries(selectedBuildingRooms.map(({ id, name }) => [id, name]))}
                 entranceNames={Object.fromEntries(selectedBuildingEntrances.map(({ id, name }) => [id, name]))}
-                onRoomSelect={(roomId) => { resetRoute(); setChosenRoom(roomId); }}
                 onEntranceSelect={(entranceId) => { resetRoute(); setChosenEntrance(entranceId); }}
               >{segments}</FloorPlan>
             ) : (

@@ -32,8 +32,8 @@ select:focus-visible, input:focus-visible, button:focus-visible, .map-room-hitar
 .route-floor-button strong { overflow:hidden; font-size:.76rem; line-height:1.2; text-overflow:ellipsis; white-space:nowrap; }
 .route-floor-button:hover:not(:disabled) { background:var(--color-surface-muted); border-color:var(--color-primary); }
 .route-floor-button:disabled { color:var(--color-muted); background:var(--color-surface-muted); border-color:var(--color-border); cursor:not-allowed; opacity:.78; }
-.floorplan { display:grid; min-height:clamp(24rem,calc(100svh - 16rem),60rem); place-items:center; overflow:hidden; padding:clamp(.5rem,1.5vw,1.25rem); background:var(--color-map); border:1px solid var(--color-border); border-top:4px solid var(--color-primary); border-radius:.85rem; box-shadow:0 12px 30px rgb(24 50 74 / 8%); }
-.floorplan svg { width:100%; height:auto; max-height:calc(100svh - 13rem); object-fit:contain; }
+.floorplan { display:grid; min-height:clamp(24rem,calc(100svh - 16rem),60rem); place-items:center; overflow:hidden; padding:clamp(.5rem,1.5vw,1.25rem); background:var(--color-map); border:1px solid var(--color-border); border-radius:.85rem; box-shadow:0 12px 30px rgb(24 50 74 / 8%); }
+.floorplan svg { width:100%; height:100%; max-height:100%; object-fit:contain; }
 .map-view-controls { display:flex; align-items:center; justify-content:flex-end; gap:.4rem; margin:0 0 .55rem; }
 .map-control { min-height:2rem; padding:.35rem .6rem; color:var(--color-primary-dark); background:var(--color-surface); border:1px solid var(--color-border-strong); border-radius:.45rem; font-size:.74rem; font-weight:750; cursor:pointer; }
 .map-control:hover:not(:disabled) { background:var(--color-surface-muted); }
@@ -46,8 +46,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, .map-room-hitar
 .map-legend-entrance { border-color:#176b6b; }
 .map-legend-door { border-color:#2563eb; }
 .map-corridors polygon { fill:#f1f5f9; }
-.map-room-hitarea, .map-entrance-hitarea { cursor:pointer; }
-.map-room-hitarea:hover, .map-room-hitarea:focus { fill:#e7f1f1; }
+.map-entrance-hitarea { cursor:pointer; }
 .map-viewport { position:relative; min-height:clamp(24rem,calc(100svh - 16rem),60rem); overflow:hidden; outline:none; border-radius:.85rem; touch-action:none; }
 .map-viewport:focus-visible { outline:3px solid var(--color-focus); outline-offset:3px; }
 .map-content { width:100%; height:100%; transform-origin:0 0; will-change:transform; }
