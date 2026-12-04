@@ -73,7 +73,7 @@ function centre(points: Point[]) {
 
 //children are drawn on top of the floorplan, in floorplan coordinates (e.g. a navigation overlay)
 //highlightRoomId shades one room, e.g. the destination of the current route
-export default function FloorPlan({geometry, highlightRoomId, highlightedConnectorId, roomNames = {}, entranceNames = {}, floorLabel, children}: {geometry: FloorGeometry, highlightRoomId?: string | undefined, highlightedConnectorId?: string, roomNames?: Record<string, string>, entranceNames?: Record<string, string>, floorLabel?: string, children?: ReactNode}) {
+export default function FloorPlan({geometry, highlightRoomId, highlightedConnectorId, roomNames = {}, entranceNames = {}, floorLabel, onRoomSelect, onEntranceSelect, children}: {geometry: FloorGeometry, highlightRoomId?: string | undefined, highlightedConnectorId?: string, roomNames?: Record<string, string>, entranceNames?: Record<string, string>, floorLabel?: string, onRoomSelect?: (roomId: string) => void, onEntranceSelect?: (entranceId: string) => void, children?: ReactNode}) {
     const { width, height, outline, rooms, corridors, doors, entrances, stairs, lifts } = geometry
 
 
@@ -92,7 +92,7 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
         const [p1, p2, p3, p4] = room.room_points
         const points = `${p1.x},${p1.y} ${p2.x},${p2.y} ${p3.x},${p3.y} ${p4.x},${p4.y}`
         const fill = room.room_id === highlightRoomId ? ROOM_HIGHLIGHT : "none"
-        return <polygon key={room.room_id} points={points} fill={fill} stroke="black" strokeWidth={0.1}></polygon>
+        return <polygon key={room.room_id} points={points} fill={fill} stroke="black" strokeWidth={0.1} className="map-room-hitarea" tabIndex={0} role="button" aria-label={`Select ${roomNames[room.room_id] ?? room.room_id} as destination`} onClick={() => onRoomSelect?.(room.room_id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onRoomSelect?.(room.room_id); } }}></polygon>
     })
 
     const room_labels = rooms.map((room) => {
@@ -113,6 +113,7 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
                 stroke="#fbfcfa"
                 strokeWidth={fontSize * 0.12}
                 paintOrder="stroke"
+                pointerEvents="none"
             >
                 {lines.map((line, index) => (
                     <tspan key={`${room.room_id}-${index}`} x={label_point.x} dy={index === 0 ? 0 : lineHeight}>{line}</tspan>
@@ -128,7 +129,7 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
 
     const entrance_geometry = entrances.map((entrance) => {
         return <line key={entrance.entrance_id} {...openingEnds(entrance.position, entrance.orientation)}
-                stroke={ENTRANCE_COLOUR} strokeWidth={0.3} strokeLinecap='butt'></line>
+                stroke={ENTRANCE_COLOUR} strokeWidth={0.3} strokeLinecap='butt' className="map-entrance-hitarea" tabIndex={0} role="button" aria-label={`Select ${entranceNames[entrance.entrance_id] ?? entrance.entrance_id} as starting point`} onClick={() => onEntranceSelect?.(entrance.entrance_id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onEntranceSelect?.(entrance.entrance_id); } }}></line>
     })
 
     const entrance_labels = entrances.map((entrance) => {
@@ -218,7 +219,7 @@ const connector_openings = [...stairs, ...lifts].map((connector) => {
     return (
         <svg viewBox={`-8 -1 ${width + 14} ${height + 2}`} role="img" aria-label={`Floor plan for ${floorLabel ?? geometry.floor_id}`}>
             {outline_polygon}
-            {corridor_polygons}
+            <g className="map-corridors">{corridor_polygons}</g>
             {room_polygons}
             {room_labels}
             {door_geometry}

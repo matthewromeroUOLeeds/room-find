@@ -105,6 +105,8 @@ const buildingRoomOptions = selectedBuildingRooms.map(room => {
 const buildingEntranceOptions = selectedBuildingEntrances.map(entrance => {
   return <option key={entrance.id} value={entrance.id}>{entrance.name}</option>
 })
+const selectedEntranceName = selectedBuildingEntrances.find(({ id }) => id === chosenEntrance)?.name ?? ""
+const selectedRoomName = selectedBuildingRooms.find(({ id }) => id === chosenRoom)?.name ?? ""
 
 
 
@@ -235,24 +237,20 @@ const selectedConnectorGeometry = displayedTransition
 
             <div className="field">
               <label htmlFor="entrance-select">Starting point</label>
-              <select id="entrance-select" value={chosenEntrance} onChange={(event) =>{
+              <input id="entrance-select" list="entrance-options" value={selectedEntranceName} placeholder="Select entrance" onChange={(event) =>{
                 resetRoute();
-                setChosenEntrance(event.target.value);
-              }}>
-                <option value="">Select entrance</option>
-                {buildingEntranceOptions}
-              </select>
+                setChosenEntrance(selectedBuildingEntrances.find(({ name }) => name === event.target.value)?.id ?? "");
+              }} />
+              <datalist id="entrance-options">{buildingEntranceOptions}</datalist>
             </div>
 
             <div className="field">
               <label htmlFor="room-select">Destination</label>
-              <select id="room-select" value={chosenRoom} onChange={(event) => {
+              <input id="room-select" list="room-options" value={selectedRoomName} placeholder="Select room" onChange={(event) => {
                 resetRoute();
-                setChosenRoom(event.target.value);
-              }}>
-                <option value="">Select room</option>
-                {buildingRoomOptions}
-              </select>
+                setChosenRoom(selectedBuildingRooms.find(({ name }) => name === event.target.value)?.id ?? "");
+              }} />
+              <datalist id="room-options">{buildingRoomOptions}</datalist>
             </div>
 
             {hasMultipleFloors && <div className="field">
@@ -327,6 +325,10 @@ const selectedConnectorGeometry = displayedTransition
           </div>
 
           <div className="map-view-controls" aria-label="Map view controls">
+            <div className="map-legend" aria-label="Map key">
+              <span className="map-legend-item"><i className="map-legend-swatch map-legend-entrance" aria-hidden="true" />Entrances</span>
+              <span className="map-legend-item"><i className="map-legend-swatch map-legend-door" aria-hidden="true" />Doors</span>
+            </div>
             {hasMultipleFloors && routeData && <button type="button" onClick={() => selectedConnectorGeometry && mapViewportRef.current?.focusPoint(selectedConnectorGeometry.access_position)} className="map-control map-control-focus" disabled={!selectedConnectorGeometry}>
               Focus floor transition
             </button>}
@@ -350,6 +352,8 @@ const selectedConnectorGeometry = displayedTransition
                 floorLabel={selectedFloorName}
                 roomNames={Object.fromEntries(selectedBuildingRooms.map(({ id, name }) => [id, name]))}
                 entranceNames={Object.fromEntries(selectedBuildingEntrances.map(({ id, name }) => [id, name]))}
+                onRoomSelect={(roomId) => { resetRoute(); setChosenRoom(roomId); }}
+                onEntranceSelect={(entranceId) => { resetRoute(); setChosenEntrance(entranceId); }}
               >{segments}</FloorPlan>
             ) : (
               <p className="empty-map">Choose a building to view its floor plan.</p>
