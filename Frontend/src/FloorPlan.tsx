@@ -58,7 +58,7 @@ function wrapLabel(label: string, maximumCharacters: number) {
 
 function labelLayout(points: Point[], label: string) {
     const { width, height } = footprint(points)
-    const fontSize = clamp(Math.min(width * 0.18, height * 0.22), 0.28, 0.72)
+    const fontSize = clamp(Math.min(width * 0.2, height * 0.24), 0.3, 0.86)
     const maximumCharacters = Math.max(6, Math.floor(width / (fontSize * 0.58)))
     const lines = wrapLabel(label, maximumCharacters)
     return { fontSize, lineHeight: fontSize * 1.12, lines }
@@ -135,20 +135,28 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
     const entrance_labels = entrances.map((entrance) => {
         const entrance_point = entrance.position
         const entrance_label = entranceNames[entrance.entrance_id] ?? `Entrance ${entrance.entrance_id.slice(-2)}`
-        const fontSize = clamp(Math.min(width, height) * 0.035, 0.3, 0.55)
+        const fontSize = clamp(Math.min(width, height) * 0.05, 0.42, 0.8)
+        const lines = wrapLabel(entrance_label, 18)
+        const lineHeight = fontSize * 1.12
+        const firstLineY = entrance_point.y - ((lines.length - 1) * lineHeight) / 2
+        const label = (x: number, y: number, textAnchor: 'start' | 'middle' | 'end') => (
+            <text key={entrance.entrance_id} x={x} y={y} textAnchor={textAnchor} dominantBaseline="middle" fontSize={fontSize} fill="#18324a" stroke="#fbfcfa" strokeWidth={fontSize * 0.1} paintOrder="stroke">
+                {lines.map((line, index) => <tspan key={`${entrance.entrance_id}-${index}`} x={x} dy={index === 0 ? 0 : lineHeight}>{line}</tspan>)}
+            </text>
+        )
 
         if (Math.abs(entrance_point.y) < 0.001) {
-            return <text key={entrance.entrance_id} x={entrance_point.x} y={entrance_point.y - 0.55} textAnchor="middle" fontSize={fontSize}>{entrance_label}</text>
+            return label(entrance_point.x, entrance_point.y - 0.65, 'middle')
         }
 
         if (Math.abs(entrance_point.y - height) < 0.001) {
-            return <text key={entrance.entrance_id} x={entrance_point.x} y={entrance_point.y + 0.7} textAnchor="middle" fontSize={fontSize}>{entrance_label}</text>
+            return label(entrance_point.x, entrance_point.y + 0.8, 'middle')
         }
 
         if (entrance_point.x === 0) {
-                return <text key={entrance.entrance_id} x={entrance_point.x - 0.5} y={entrance_point.y} textAnchor="end" fontSize={fontSize}>{entrance_label}</text>
+                return label(entrance_point.x - 0.5, firstLineY, 'end')
         }else {
-            return <text key={entrance.entrance_id} x={entrance_point.x + 0.5} y={entrance_point.y} textAnchor="start" fontSize={fontSize}>{entrance_label}</text>
+            return label(entrance_point.x + 0.5, firstLineY, 'start')
         }
     })
 
@@ -184,7 +192,7 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
     const connector_labels = [...stairs, ...lifts].map((connector) => {
         const point = centre(connector.connector_points)
         const { width, height } = footprint(connector.connector_points)
-        const fontSize = clamp(Math.min(width * 0.16, height * 0.2), 0.25, 0.56)
+        const fontSize = clamp(Math.min(width * 0.18, height * 0.22), 0.28, 0.68)
         const label = connector.name.replace(/\b(stairs?|lifts?)\b/i, (match) => match[0].toUpperCase() + match.slice(1).toLowerCase())
         const lines = wrapLabel(label, Math.max(6, Math.floor(width / (fontSize * 0.58))))
         const lineHeight = fontSize * 1.1
