@@ -2,6 +2,7 @@ import json
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from typing import Literal
 from app.shortest_path import shortest_path
 from fastapi import HTTPException
 
@@ -51,6 +52,7 @@ class RouteRequest(BaseModel):
     building_id: str = Field(min_length = 1)
     chosenEntrance: str = Field(min_length = 1)
     chosenRoom: str = Field(min_length = 1)
+    betweenFloors: Literal["none", "lift", "stairs"] = "none"
 
 @app.post("/api/route")
 def send_route(request: RouteRequest):
@@ -71,7 +73,12 @@ def send_route(request: RouteRequest):
     ):
         raise HTTPException(status_code=404, detail="Room not found in building")
 
-    points = shortest_path(request.building_id, request.chosenEntrance, request.chosenRoom)
+    points = shortest_path(
+        request.building_id,
+        request.chosenEntrance,
+        request.chosenRoom,
+        request.betweenFloors,
+    )
 
     if points is None:
         raise HTTPException(

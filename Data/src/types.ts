@@ -81,10 +81,13 @@ export type NavigationNode = {
     room_id?: string,
 }
 
-//An undirected connection between two nodes. Weights are not stored; they are computed from coordinates at load time.
+//An undirected connection between two nodes. Inter-floor edges may carry an explicit base weight and connector metadata.
 export type NavigationEdge = {
     from: string,
     to: string,
+    weight?: number,
+    kind?: "stairs" | "lift",
+    connector_id?: string,
 }
 
 export type NavigationGraph = {
@@ -110,4 +113,7 @@ export type RouteTransition = {
 export type RouteResponse = {
   segments: RouteSegment[];
   transitions: RouteTransition[];
+  notice?: string;
 };
+
+export type ConnectorPreference = "none" | "lift" | "stairs";
