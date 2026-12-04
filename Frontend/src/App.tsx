@@ -83,6 +83,7 @@ useEffect(() => {
 const selectedBuilding = buildings.find((building) => building.id === currBuildingId)
 const selectedBuildingRooms = selectedBuilding?.rooms ?? []
 const selectedBuildingEntrances = selectedBuilding?.entrances ?? []
+const hasMultipleFloors = (selectedBuilding?.floors.length ?? 0) > 1
 
 const buildingNameOptions = buildings.map(number => {
   return <option key={number.id} value={number.id}>{number.name}</option>
@@ -214,7 +215,7 @@ const selectedConnectorGeometry = displayedTransition
             <p className="supporting-copy">Find a room and follow the shortest route through campus buildings.</p>
           </div>
 
-          <div className="route-controls">
+          <div className={`route-controls${hasMultipleFloors ? "" : " route-controls-single-floor"}`}>
             <div className="field field-building">
               <label htmlFor="building-select">Building</label>
               <select id="building-select" value={currBuildingId} onChange={(event) => {
@@ -234,7 +235,7 @@ const selectedConnectorGeometry = displayedTransition
                 resetRoute();
                 setChosenEntrance(event.target.value);
               }}>
-                <option value="">Choose an entrance</option>
+                <option value="">Select entrance</option>
                 {buildingEntranceOptions}
               </select>
             </div>
@@ -245,12 +246,12 @@ const selectedConnectorGeometry = displayedTransition
                 resetRoute();
                 setChosenRoom(event.target.value);
               }}>
-                <option value="">Choose a room</option>
+                <option value="">Select room</option>
                 {buildingRoomOptions}
               </select>
             </div>
 
-            <div className="field">
+            {hasMultipleFloors && <div className="field">
               <label htmlFor="between-floors-select">Between floors</label>
               <select id="between-floors-select" value={betweenFloors} onChange={(event) => {
                 resetRoute();
@@ -260,7 +261,7 @@ const selectedConnectorGeometry = displayedTransition
                 <option value="lift">Prefer lift</option>
                 <option value="stairs">Prefer stairs</option>
               </select>
-            </div>
+            </div>}
 
             <button
               className="generate-button"
