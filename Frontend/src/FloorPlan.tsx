@@ -135,11 +135,20 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
     const entrance_labels = entrances.map((entrance) => {
         const entrance_point = entrance.position
         const entrance_label = entranceNames[entrance.entrance_id] ?? `Entrance ${entrance.entrance_id.slice(-2)}`
+        const fontSize = clamp(Math.min(width, height) * 0.035, 0.3, 0.55)
+
+        if (Math.abs(entrance_point.y) < 0.001) {
+            return <text key={entrance.entrance_id} x={entrance_point.x} y={entrance_point.y - 0.55} textAnchor="middle" fontSize={fontSize}>{entrance_label}</text>
+        }
+
+        if (Math.abs(entrance_point.y - height) < 0.001) {
+            return <text key={entrance.entrance_id} x={entrance_point.x} y={entrance_point.y + 0.7} textAnchor="middle" fontSize={fontSize}>{entrance_label}</text>
+        }
 
         if (entrance_point.x === 0) {
-                return <text key={entrance.entrance_id} x={entrance_point.x - 0.5} y={entrance_point.y} textAnchor="end" fontSize={clamp(Math.min(width, height) * 0.035, 0.3, 0.55)}>{entrance_label}</text>
+                return <text key={entrance.entrance_id} x={entrance_point.x - 0.5} y={entrance_point.y} textAnchor="end" fontSize={fontSize}>{entrance_label}</text>
         }else {
-            return <text key={entrance.entrance_id} x={entrance_point.x + 0.5} y={entrance_point.y} textAnchor="start" fontSize={clamp(Math.min(width, height) * 0.035, 0.3, 0.55)}>{entrance_label}</text>
+            return <text key={entrance.entrance_id} x={entrance_point.x + 0.5} y={entrance_point.y} textAnchor="start" fontSize={fontSize}>{entrance_label}</text>
         }
     })
 
