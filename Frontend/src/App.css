@@ -21,6 +21,7 @@ select:focus-visible, button:focus-visible { outline:3px solid var(--color-focus
 .notice-message { padding:.55rem .7rem; color:var(--color-primary-dark); background:#e8f2f1; border-left:3px solid var(--color-primary); border-radius:.25rem; }
 .map-section { min-width:0; }
 .map-toolbar { display:grid; grid-template-columns:minmax(12rem,.9fr) minmax(16rem,1.4fr) minmax(10rem,auto); align-items:center; gap:1rem; min-height:4.7rem; margin-bottom:.7rem; }
+.map-toolbar:not(.has-route) { grid-template-columns:minmax(12rem,1fr) minmax(10rem,auto); }
 .map-title { min-width:0; }
 .floor-context { margin-top:.2rem; color:var(--color-muted); font-size:.82rem; }
 .floor-field { width:min(13rem,38vw); }

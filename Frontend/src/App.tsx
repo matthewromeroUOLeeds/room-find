@@ -85,6 +85,10 @@ const selectedBuildingRooms = selectedBuilding?.rooms ?? []
 const selectedBuildingEntrances = selectedBuilding?.entrances ?? []
 const hasMultipleFloors = (selectedBuilding?.floors.length ?? 0) > 1
 
+useEffect(() => {
+  if (!hasMultipleFloors) setBetweenFloors("none")
+}, [hasMultipleFloors])
+
 const buildingNameOptions = buildings.map(number => {
   return <option key={number.id} value={number.id}>{number.name}</option>
 })
@@ -281,13 +285,13 @@ const selectedConnectorGeometry = displayedTransition
         </section>
 
         <section className="map-section" aria-labelledby="map-heading">
-          <div className="map-toolbar">
+          <div className={`map-toolbar${routeData ? " has-route" : ""}`}>
             <div className="map-title">
               <p className="section-kicker">Floor plan</p>
               <h2 id="map-heading">{selectedBuilding?.name ?? "Select a building"}</h2>
               {selectedFloorName && <p className="floor-context">{selectedFloorName}</p>}
             </div>
-            <div className="route-floor-nav" aria-label="Route floor navigation">
+            {routeData && <div className="route-floor-nav" aria-label="Route floor navigation">
               <button
                 type="button"
                 className="route-floor-button"
@@ -308,7 +312,7 @@ const selectedConnectorGeometry = displayedTransition
                 <span>Arrival floor</span>
                 <strong>{routeDestinationFloor ? floorName(routeDestinationFloor) : '—'}</strong>
               </button>
-            </div>
+            </div>}
             <div className="field floor-field">
               <label htmlFor="floor-select">Displayed floor</label>
               <select
@@ -323,13 +327,13 @@ const selectedConnectorGeometry = displayedTransition
           </div>
 
           <div className="map-view-controls" aria-label="Map view controls">
-            <button type="button" onClick={() => selectedConnectorGeometry && mapViewportRef.current?.focusPoint(selectedConnectorGeometry.access_position)} className="map-control map-control-focus" disabled={!selectedConnectorGeometry}>
-              Focus selected connector
-            </button>
+            {hasMultipleFloors && routeData && <button type="button" onClick={() => selectedConnectorGeometry && mapViewportRef.current?.focusPoint(selectedConnectorGeometry.access_position)} className="map-control map-control-focus" disabled={!selectedConnectorGeometry}>
+              Focus floor transition
+            </button>}
             <button type="button" onClick={() => mapViewportRef.current?.zoomIn()} className="map-control" aria-label="Zoom in">+</button>
             <button type="button" onClick={() => mapViewportRef.current?.zoomOut()} className="map-control" aria-label="Zoom out">−</button>
             <button type="button" onClick={() => mapViewportRef.current?.resetView()} className="map-control" aria-label="Reset map view">Reset view</button>
-            <button type="button" onClick={() => mapViewportRef.current?.focus()} className="map-control" aria-label="Focus map controls">Focus map</button>
+            <button type="button" onClick={() => mapViewportRef.current?.focus()} className="map-control" aria-label="Focus route on map" disabled={!routeData}>Focus route</button>
             <span className="map-control-hint">Ctrl/⌘ + wheel to zoom</span>
           </div>
 
