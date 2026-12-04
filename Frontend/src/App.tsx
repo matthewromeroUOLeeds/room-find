@@ -6,6 +6,7 @@ import MapViewport, { type MapViewportHandle } from './MapViewport'
 import { type RouteResponse, type Building, type FloorGeometry, type ConnectorPreference } from '../../Data/src/types';
 import {useState, useEffect, useRef,} from 'react';
 
+const API_BASE_URL = import.meta.env.PROD ? "https://room-find-api.vercel.app" : "";
 
 
 function App() {
@@ -26,7 +27,7 @@ function App() {
 
   useEffect(() => {
     async function getBuildingsInfo() {
-      const response = await fetch("/api/buildings")
+      const response = await fetch(`${API_BASE_URL}/api/buildings`)
 
       if (!response.ok) {
         throw new Error("Failed To Load Buildings")
@@ -54,7 +55,7 @@ useEffect(() => {
 
   async function loadFloorPlan() {
     const res = await fetch(
-      `/api/buildings/${encodeURIComponent(currBuildingId)}/floorplan`,
+      `${API_BASE_URL}/api/buildings/${encodeURIComponent(currBuildingId)}/floorplan`,
       { signal: controller.signal }
     );
 
@@ -130,7 +131,7 @@ async function postRouteData() {
   setRouteData(null);
 
   try {
-    const response = await fetch("/api/route", {
+    const response = await fetch(`${API_BASE_URL}/api/route`, {
       method:"POST",
       headers:{
         "Content-Type": "application/json",
