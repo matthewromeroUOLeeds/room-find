@@ -106,13 +106,6 @@
       "connector_id": "stair_d"
     },
     {
-      "id": "level_4_corridor_014",
-      "type": "corridor",
-      "floor": "level_4",
-      "x": 95,
-      "y": 16
-    },
-    {
       "id": "stair_c_level_4",
       "type": "stair",
       "floor": "level_4",
@@ -121,11 +114,18 @@
       "connector_id": "stair_c"
     },
     {
-      "id": "level_4_corridor_016",
+      "id": "level_4_corridor_015",
       "type": "corridor",
       "floor": "level_4",
       "x": 95,
       "y": 20
+    },
+    {
+      "id": "level_4_corridor_016",
+      "type": "corridor",
+      "floor": "level_4",
+      "x": 96,
+      "y": 18
     },
     {
       "id": "level_4_corridor_017",
@@ -149,20 +149,20 @@
       "y": 60
     },
     {
-      "id": "room_4_01",
-      "type": "door",
-      "floor": "level_4",
-      "x": 97,
-      "y": 16,
-      "room_id": "room_4_01"
-    },
-    {
       "id": "room_4_02",
       "type": "door",
       "floor": "level_4",
       "x": 97,
       "y": 21,
       "room_id": "room_4_02"
+    },
+    {
+      "id": "room_4_01",
+      "type": "door",
+      "floor": "level_4",
+      "x": 98.5,
+      "y": 18,
+      "room_id": "room_4_01"
     },
     {
       "id": "room_6_067",
@@ -1109,6 +1109,13 @@
       "y": 60
     },
     {
+      "id": "level_6_corridor_127",
+      "type": "corridor",
+      "floor": "level_6",
+      "x": 95,
+      "y": 61
+    },
+    {
       "id": "stair_d_level_6",
       "type": "stair",
       "floor": "level_6",
@@ -1117,18 +1124,11 @@
       "connector_id": "stair_d"
     },
     {
-      "id": "level_6_corridor_128",
-      "type": "corridor",
-      "floor": "level_6",
-      "x": 95,
-      "y": 64
-    },
-    {
       "id": "room_6_008",
       "type": "door",
       "floor": "level_6",
-      "x": 97,
-      "y": 64,
+      "x": 98.5,
+      "y": 61,
       "room_id": "room_6_008"
     },
     {
@@ -1856,13 +1856,6 @@
       "id": "level_8_corridor_043",
       "type": "corridor",
       "floor": "level_8",
-      "x": 90.8,
-      "y": 28
-    },
-    {
-      "id": "level_8_corridor_044",
-      "type": "corridor",
-      "floor": "level_8",
       "x": 93.4,
       "y": 20
     },
@@ -1883,11 +1876,18 @@
       "connector_id": "stair_c"
     },
     {
-      "id": "level_8_corridor_047",
+      "id": "level_8_corridor_046",
       "type": "corridor",
       "floor": "level_8",
       "x": 95,
       "y": 20
+    },
+    {
+      "id": "level_8_corridor_047",
+      "type": "corridor",
+      "floor": "level_8",
+      "x": 95,
+      "y": 28
     },
     {
       "id": "level_8_corridor_048",
@@ -2301,19 +2301,19 @@
       "room_id": "room_9_04"
     },
     {
-      "id": "level_9_corridor_051",
-      "type": "corridor",
-      "floor": "level_9",
-      "x": 95,
-      "y": 16
-    },
-    {
       "id": "stair_c_level_9",
       "type": "stair",
       "floor": "level_9",
       "x": 95,
       "y": 18,
       "connector_id": "stair_c"
+    },
+    {
+      "id": "level_9_corridor_052",
+      "type": "corridor",
+      "floor": "level_9",
+      "x": 95,
+      "y": 19
     },
     {
       "id": "level_9_corridor_053",
@@ -2348,8 +2348,8 @@
       "id": "room_9_01",
       "type": "door",
       "floor": "level_9",
-      "x": 97,
-      "y": 16,
+      "x": 98.5,
+      "y": 19,
       "room_id": "room_9_01"
     },
     {
@@ -2949,13 +2949,6 @@
       "id": "level_11_corridor_017",
       "type": "corridor",
       "floor": "level_11",
-      "x": 50,
-      "y": 67
-    },
-    {
-      "id": "level_11_corridor_018",
-      "type": "corridor",
-      "floor": "level_11",
       "x": 52.5,
       "y": 20
     },
@@ -2968,11 +2961,18 @@
       "connector_id": "lift_b"
     },
     {
+      "id": "level_11_corridor_019",
+      "type": "corridor",
+      "floor": "level_11",
+      "x": 54.5,
+      "y": 60
+    },
+    {
       "id": "room_11_23",
       "type": "door",
       "floor": "level_11",
-      "x": 53,
-      "y": 67,
+      "x": 54.5,
+      "y": 65,
       "room_id": "room_11_23"
     },
     {
@@ -3069,6 +3069,21 @@
       "id": "level_11_corridor_033",
       "type": "corridor",
       "floor": "level_11",
+      "x": 92,
+      "y": 60
+    },
+    {
+      "id": "room_11_12",
+      "type": "door",
+      "floor": "level_11",
+      "x": 92,
+      "y": 61,
+      "room_id": "room_11_12"
+    },
+    {
+      "id": "level_11_corridor_035",
+      "type": "corridor",
+      "floor": "level_11",
       "x": 93.4,
       "y": 20
     },
@@ -3089,21 +3104,6 @@
       "room_id": "room_11_06"
     },
     {
-      "id": "room_11_12",
-      "type": "door",
-      "floor": "level_11",
-      "x": 94,
-      "y": 67,
-      "room_id": "room_11_12"
-    },
-    {
-      "id": "level_11_corridor_037",
-      "type": "corridor",
-      "floor": "level_11",
-      "x": 95,
-      "y": 16
-    },
-    {
       "id": "stair_c_level_11",
       "type": "stair",
       "floor": "level_11",
@@ -3116,17 +3116,24 @@
       "type": "corridor",
       "floor": "level_11",
       "x": 95,
-      "y": 20
+      "y": 19
     },
     {
       "id": "level_11_corridor_040",
       "type": "corridor",
       "floor": "level_11",
       "x": 95,
-      "y": 42
+      "y": 20
     },
     {
       "id": "level_11_corridor_041",
+      "type": "corridor",
+      "floor": "level_11",
+      "x": 95,
+      "y": 42
+    },
+    {
+      "id": "level_11_corridor_042",
       "type": "corridor",
       "floor": "level_11",
       "x": 95,
@@ -3141,18 +3148,11 @@
       "connector_id": "stair_d"
     },
     {
-      "id": "level_11_corridor_043",
-      "type": "corridor",
-      "floor": "level_11",
-      "x": 95,
-      "y": 67
-    },
-    {
       "id": "room_11_01",
       "type": "door",
       "floor": "level_11",
-      "x": 97,
-      "y": 16,
+      "x": 98.5,
+      "y": 19,
       "room_id": "room_11_01"
     }
   ],
@@ -3179,10 +3179,10 @@
     },
     {
       "from": "level_4_corridor_010",
-      "to": "level_4_corridor_016"
+      "to": "level_4_corridor_015"
     },
     {
-      "from": "level_4_corridor_016",
+      "from": "level_4_corridor_015",
       "to": "level_4_corridor_017"
     },
     {
@@ -3203,7 +3203,7 @@
     },
     {
       "from": "stair_c_level_4",
-      "to": "level_4_corridor_016"
+      "to": "level_4_corridor_015"
     },
     {
       "from": "level_4_corridor_012",
@@ -3230,12 +3230,12 @@
       "to": "level_4_corridor_005"
     },
     {
-      "from": "level_4_corridor_014",
+      "from": "level_4_corridor_016",
       "to": "room_4_01"
     },
     {
-      "from": "level_4_corridor_014",
-      "to": "stair_c_level_4"
+      "from": "level_4_corridor_016",
+      "to": "level_4_corridor_017"
     },
     {
       "from": "level_4_corridor_018",
@@ -3551,6 +3551,10 @@
     },
     {
       "from": "level_6_corridor_126",
+      "to": "level_6_corridor_127"
+    },
+    {
+      "from": "level_6_corridor_127",
       "to": "stair_d_level_6"
     },
     {
@@ -3766,12 +3770,8 @@
       "to": "room_6_009"
     },
     {
-      "from": "level_6_corridor_128",
+      "from": "level_6_corridor_127",
       "to": "room_6_008"
-    },
-    {
-      "from": "stair_d_level_6",
-      "to": "level_6_corridor_128"
     },
     {
       "from": "level_7_corridor_006",
@@ -4090,6 +4090,10 @@
       "to": "level_8_corridor_033"
     },
     {
+      "from": "level_8_corridor_046",
+      "to": "level_8_corridor_047"
+    },
+    {
       "from": "level_8_corridor_047",
       "to": "level_8_corridor_048"
     },
@@ -4102,6 +4106,18 @@
       "to": "level_8_corridor_050"
     },
     {
+      "from": "level_8_corridor_041",
+      "to": "level_8_corridor_043"
+    },
+    {
+      "from": "level_8_corridor_043",
+      "to": "level_8_corridor_046"
+    },
+    {
+      "from": "level_8_corridor_030",
+      "to": "level_8_corridor_035"
+    },
+    {
       "from": "stair_a_level_8",
       "to": "level_8_corridor_001"
     },
@@ -4111,7 +4127,7 @@
     },
     {
       "from": "stair_c_level_8",
-      "to": "level_8_corridor_047"
+      "to": "level_8_corridor_046"
     },
     {
       "from": "level_8_corridor_050",
@@ -4134,7 +4150,7 @@
       "to": "lift_c_1_level_8"
     },
     {
-      "from": "level_8_corridor_044",
+      "from": "level_8_corridor_043",
       "to": "lift_c_2_level_8"
     },
     {
@@ -4155,11 +4171,7 @@
     },
     {
       "from": "room_8_49",
-      "to": "level_8_corridor_043"
-    },
-    {
-      "from": "lift_c_1_level_8",
-      "to": "level_8_corridor_043"
+      "to": "level_8_corridor_047"
     },
     {
       "from": "room_8_38",
@@ -4319,6 +4331,10 @@
     },
     {
       "from": "stair_c_level_9",
+      "to": "level_9_corridor_052"
+    },
+    {
+      "from": "level_9_corridor_052",
       "to": "level_9_corridor_053"
     },
     {
@@ -4366,12 +4382,8 @@
       "to": "level_9_corridor_037"
     },
     {
-      "from": "level_9_corridor_051",
+      "from": "level_9_corridor_052",
       "to": "room_9_01"
-    },
-    {
-      "from": "level_9_corridor_051",
-      "to": "stair_c_level_9"
     },
     {
       "from": "room_9_53",
@@ -4679,10 +4691,10 @@
     },
     {
       "from": "level_11_corridor_014",
-      "to": "level_11_corridor_018"
+      "to": "level_11_corridor_017"
     },
     {
-      "from": "level_11_corridor_018",
+      "from": "level_11_corridor_017",
       "to": "level_11_corridor_024"
     },
     {
@@ -4695,11 +4707,11 @@
     },
     {
       "from": "level_11_corridor_031",
-      "to": "level_11_corridor_033"
+      "to": "level_11_corridor_035"
     },
     {
-      "from": "level_11_corridor_033",
-      "to": "level_11_corridor_039"
+      "from": "level_11_corridor_035",
+      "to": "level_11_corridor_040"
     },
     {
       "from": "level_11_corridor_003",
@@ -4715,6 +4727,10 @@
     },
     {
       "from": "level_11_corridor_015",
+      "to": "level_11_corridor_019"
+    },
+    {
+      "from": "level_11_corridor_019",
       "to": "level_11_corridor_022"
     },
     {
@@ -4727,7 +4743,11 @@
     },
     {
       "from": "level_11_corridor_030",
-      "to": "level_11_corridor_041"
+      "to": "level_11_corridor_033"
+    },
+    {
+      "from": "level_11_corridor_033",
+      "to": "level_11_corridor_042"
     },
     {
       "from": "level_11_corridor_006",
@@ -4742,12 +4762,12 @@
       "to": "level_11_corridor_015"
     },
     {
-      "from": "level_11_corridor_039",
-      "to": "level_11_corridor_040"
-    },
-    {
       "from": "level_11_corridor_040",
       "to": "level_11_corridor_041"
+    },
+    {
+      "from": "level_11_corridor_041",
+      "to": "level_11_corridor_042"
     },
     {
       "from": "stair_a_level_11",
@@ -4762,7 +4782,11 @@
       "to": "level_11_corridor_039"
     },
     {
-      "from": "level_11_corridor_041",
+      "from": "level_11_corridor_039",
+      "to": "level_11_corridor_040"
+    },
+    {
+      "from": "level_11_corridor_042",
       "to": "stair_d_level_11"
     },
     {
@@ -4774,7 +4798,7 @@
       "to": "stair_f_level_11"
     },
     {
-      "from": "level_11_corridor_018",
+      "from": "level_11_corridor_017",
       "to": "lift_b_level_11"
     },
     {
@@ -4782,7 +4806,7 @@
       "to": "lift_c_1_level_11"
     },
     {
-      "from": "level_11_corridor_033",
+      "from": "level_11_corridor_035",
       "to": "lift_c_2_level_11"
     },
     {
@@ -4794,12 +4818,8 @@
       "to": "level_11_corridor_024"
     },
     {
-      "from": "level_11_corridor_037",
+      "from": "level_11_corridor_039",
       "to": "room_11_01"
-    },
-    {
-      "from": "level_11_corridor_037",
-      "to": "stair_c_level_11"
     },
     {
       "from": "room_11_43_55",
@@ -4811,7 +4831,7 @@
     },
     {
       "from": "room_11_06",
-      "to": "level_11_corridor_040"
+      "to": "level_11_corridor_041"
     },
     {
       "from": "room_11_09",
@@ -4834,20 +4854,12 @@
       "to": "room_11_22"
     },
     {
-      "from": "level_11_corridor_017",
+      "from": "level_11_corridor_019",
       "to": "room_11_23"
     },
     {
-      "from": "stair_e_level_11",
-      "to": "level_11_corridor_017"
-    },
-    {
-      "from": "room_11_12",
-      "to": "level_11_corridor_043"
-    },
-    {
-      "from": "stair_d_level_11",
-      "to": "level_11_corridor_043"
+      "from": "level_11_corridor_033",
+      "to": "room_11_12"
     },
     {
       "from": "stair_a_level_6",
