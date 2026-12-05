@@ -204,10 +204,6 @@ const displayedTransition = routeData?.transitions.find(({ from_floor, to_floor 
   from_floor === selectedFloorId || to_floor === selectedFloorId
 );
 const highlightedConnectorId = displayedTransition?.connector_id;
-const selectedConnectorGeometry = displayedTransition
-  ? (displayedTransition.kind === 'stairs' ? floorplanGeometry?.stairs : floorplanGeometry?.lifts)
-      ?.find(({ connector_id }) => connector_id === displayedTransition.connector_id)
-  : undefined;
 
 
   return (
@@ -331,13 +327,9 @@ const selectedConnectorGeometry = displayedTransition
               <span className="map-legend-item"><i className="map-legend-swatch map-legend-entrance" aria-hidden="true" />Entrances</span>
               <span className="map-legend-item"><i className="map-legend-swatch map-legend-door" aria-hidden="true" />Doors</span>
             </div>
-            {hasMultipleFloors && routeData && <button type="button" onClick={() => selectedConnectorGeometry && mapViewportRef.current?.focusPoint(selectedConnectorGeometry.access_position)} className="map-control map-control-focus" disabled={!selectedConnectorGeometry}>
-              Focus floor transition
-            </button>}
             <button type="button" onClick={() => mapViewportRef.current?.zoomIn()} className="map-control" aria-label="Zoom in">+</button>
             <button type="button" onClick={() => mapViewportRef.current?.zoomOut()} className="map-control" aria-label="Zoom out">−</button>
             <button type="button" onClick={() => mapViewportRef.current?.resetView()} className="map-control" aria-label="Reset map view">Reset view</button>
-            <button type="button" onClick={() => mapViewportRef.current?.focus()} className="map-control" aria-label="Focus route on map" disabled={!routeData}>Focus route</button>
             <span className="map-control-hint">Ctrl/⌘ + wheel to zoom</span>
           </div>
 

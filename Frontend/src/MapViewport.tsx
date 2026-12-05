@@ -1,14 +1,11 @@
 import type { PointerEvent, ReactNode, WheelEvent } from 'react';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import type { Point } from '../../Data/src/types';
 import { panView, type ViewTransform, MAX_ZOOM, MIN_ZOOM, zoomAtPoint } from './viewTransform';
 
 export type MapViewportHandle = {
   resetView: () => void;
-  focusPoint: (point: Point) => void;
   zoomIn: () => void;
   zoomOut: () => void;
-  focus: () => void;
 };
 
 type PointerPosition = { x: number; y: number };
@@ -52,26 +49,6 @@ export default forwardRef<MapViewportHandle, {
     resetView,
     zoomIn: () => zoomAtCentre(1.2),
     zoomOut: () => zoomAtCentre(1 / 1.2),
-    focus: () => viewportRef.current?.focus(),
-    focusPoint: (point) => {
-      const viewport = viewportRef.current;
-      if (!viewport) return;
-      const bounds = viewport.getBoundingClientRect();
-      const svg = viewport.querySelector('svg');
-      if (!svg) return;
-      const screenMatrix = svg.getScreenCTM();
-      if (!screenMatrix) return;
-      const pointOnScreen = {
-        x: point.x * screenMatrix.a + point.y * screenMatrix.c + screenMatrix.e - bounds.left,
-        y: point.x * screenMatrix.b + point.y * screenMatrix.d + screenMatrix.f - bounds.top,
-      };
-      const current = viewRef.current;
-      updateView({
-        ...current,
-        x: current.x + bounds.width / 2 - pointOnScreen.x,
-        y: current.y + bounds.height / 2 - pointOnScreen.y,
-      });
-    },
   }), []);
 
   useEffect(() => {
