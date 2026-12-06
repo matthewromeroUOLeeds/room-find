@@ -44,7 +44,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, .map-room-hitar
 .map-legend-swatch { display:inline-block; width:1.15rem; border-top:.18rem solid; }
 .map-legend-entrance { border-color:#176b6b; }
 .map-legend-door { border-color:#2563eb; }
-.map-corridors polygon { fill:#f1f5f9; }
+.map-corridors polygon { fill:#f1f5f9; stroke:none; }
 .map-entrance-hitarea { cursor:pointer; }
 .map-viewport { position:relative; min-height:clamp(24rem,calc(100svh - 16rem),60rem); overflow:hidden; outline:none; border-radius:.85rem; touch-action:none; }
 .map-viewport:focus-visible { outline:3px solid var(--color-focus); outline-offset:3px; }

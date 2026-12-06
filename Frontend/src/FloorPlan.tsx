@@ -85,7 +85,7 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
         const points_arr = corridor.points
         let points = ``
         points_arr.forEach(point => points += `${point.x},${point.y} `)
-        return <polygon key={corridor.id} points={points} fill="none" stroke="black" strokeWidth={0.1}></polygon>
+        return <polygon key={corridor.id} points={points}></polygon>
     })
 
     const room_polygons = rooms.map((room) => {
@@ -235,8 +235,8 @@ const connector_openings = [...stairs, ...lifts].map((connector) => {
 
     return (
         <svg viewBox={`-8 -1 ${width + 14} ${height + 2}`} role="img" aria-label={`Floor plan for ${floorLabel ?? geometry.floor_id}`}>
-            {outline_polygon}
             <g className="map-corridors">{corridor_polygons}</g>
+            {outline_polygon}
             {room_polygons}
             {room_labels}
             {door_geometry}
