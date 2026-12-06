@@ -379,6 +379,7 @@ const highlightedConnectorId = displayedTransition?.connector_id;
           <p>Choose a building, entrance and room to see a route across floors, with an optional lift or stair preference.</p>
           <p>The interface uses React, TypeScript, Vite and SVG. A Python FastAPI backend serves JSON building data and calculates shortest paths with Dijkstra’s algorithm.</p>
           <p>Worsley is a photo-derived schematic with approximate geometry, and some room and access details still need verification. A lift preference does not certify a fully accessible route. Room Find does not detect live indoor position, verify measurements or replace production building guidance.</p>
+          <p><a href="https://github.com/matthewromeroUOLeeds/room-find" target="_blank" rel="noopener noreferrer">Github Repository</a></p>
         </div>
       </details>
     </div>
