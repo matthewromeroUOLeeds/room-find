@@ -4,6 +4,7 @@ import RouteOverlay from './RouteOverlay'
 import MapViewport, { type MapViewportHandle } from './MapViewport'
 // import type { FloorGeometry, NavigationGraph } from '../../Data/src/types';
 import { type RouteResponse, type Building, type FloorGeometry, type ConnectorPreference } from '../../Data/src/types';
+import { buildRouteSummary } from './routeSummary';
 import {useState, useEffect, useRef,} from 'react';
 
 const API_BASE_URL = import.meta.env.PROD ? "https://room-find-api.vercel.app" : "";
@@ -85,6 +86,8 @@ const selectedBuildingRooms = selectedBuilding?.rooms ?? []
 const selectedBuildingEntrances = selectedBuilding?.entrances ?? []
 const hasMultipleFloors = (selectedBuilding?.floors.length ?? 0) > 1
 
+const floorNameForOption = (floorId: string) => selectedBuilding?.floors.find(({ id }) => id === floorId)?.name ?? floorId
+
 useEffect(() => {
   if (!hasMultipleFloors) setBetweenFloors("none")
 }, [hasMultipleFloors])
@@ -94,16 +97,17 @@ const buildingNameOptions = buildings.map(number => {
 })
 
 const buildingFloorOptions = floorplanGeometries.map(floor => {
-  const floorName = selectedBuilding?.floors.find(({ id }) => id === floor.floor_id)?.name ?? floor.floor_id;
-  return <option key={floor.floor_id} value={floor.floor_id}>{floorName}</option>
+  return <option key={floor.floor_id} value={floor.floor_id}>{floorNameForOption(floor.floor_id)}</option>
 })
 
 const buildingRoomOptions = selectedBuildingRooms.map(room => {
-  return <option key={room.id} value={room.id}>{room.name}</option>
+  const floor = floorNameForOption(room.floor)
+  return <option key={room.id} value={room.id}>{room.name}{hasMultipleFloors ? ` · ${floor}` : ''}</option>
 })
 
 const buildingEntranceOptions = selectedBuildingEntrances.map(entrance => {
-  return <option key={entrance.id} value={entrance.id}>{entrance.name}</option>
+  const floor = floorNameForOption(entrance.floor)
+  return <option key={entrance.id} value={entrance.id}>{entrance.name}{hasMultipleFloors ? ` · ${floor}` : ''}</option>
 })
 
 
@@ -193,13 +197,21 @@ const visibleSegments = routeData?.segments.filter(
   (segment) => segment.floor_id === selectedFloorId
 ) ?? [];
 
-const segments = visibleSegments.map((segment, index) => (
-    <RouteOverlay key={index} route={segment.points} />
-))
-
 const floorName = (floorId: string) => selectedBuilding?.floors.find(({ id }) => id === floorId)?.name ?? floorId;
 const routeStartFloor = routeData?.segments[0]?.floor_id;
 const routeDestinationFloor = routeData?.segments.at(-1)?.floor_id;
+const routeSummaryText = buildRouteSummary(routeData, selectedBuilding, chosenEntrance, chosenRoom);
+const startPoint = routeData?.segments[0]?.floor_id === selectedFloorId ? routeData.segments[0].points[0] : undefined;
+const destinationSegment = routeData?.segments.at(-1);
+const destinationPoint = destinationSegment?.floor_id === selectedFloorId ? destinationSegment.points.at(-1) : undefined;
+const segments = visibleSegments.map((segment, index) => (
+    <RouteOverlay
+      key={index}
+      route={segment.points}
+      startPoint={segment === routeData?.segments[0] ? startPoint : undefined}
+      destinationPoint={segment === destinationSegment ? destinationPoint : undefined}
+    />
+))
 const displayedTransition = routeData?.transitions.find(({ from_floor, to_floor }) =>
   from_floor === selectedFloorId || to_floor === selectedFloorId
 );
@@ -217,7 +229,7 @@ const highlightedConnectorId = displayedTransition?.connector_id;
 
           <div className={`route-controls${hasMultipleFloors ? "" : " route-controls-single-floor"}`}>
             <div className="field field-building">
-              <label htmlFor="building-select">Building</label>
+              <label htmlFor="building-select">1. Building</label>
               <select id="building-select" value={currBuildingId} onChange={(event) => {
                 resetRoute();
                 setChosenEntrance("");
@@ -230,7 +242,7 @@ const highlightedConnectorId = displayedTransition?.connector_id;
             </div>
 
             <div className="field">
-              <label htmlFor="entrance-select">Starting point</label>
+              <label htmlFor="entrance-select">2. Entrance</label>
               <select id="entrance-select" value={chosenEntrance} onChange={(event) =>{
                 resetRoute();
                 setChosenEntrance(event.target.value);
@@ -241,7 +253,7 @@ const highlightedConnectorId = displayedTransition?.connector_id;
             </div>
 
             <div className="field">
-              <label htmlFor="room-select">Destination</label>
+              <label htmlFor="room-select">3. Destination</label>
               <select id="room-select" value={chosenRoom} onChange={(event) => {
                 resetRoute();
                 setChosenRoom(event.target.value);
@@ -252,7 +264,7 @@ const highlightedConnectorId = displayedTransition?.connector_id;
             </div>
 
             {hasMultipleFloors && <div className="field">
-              <label htmlFor="between-floors-select">Between floors</label>
+              <label htmlFor="between-floors-select">Lift/stair preference — optional</label>
               <select id="between-floors-select" value={betweenFloors} onChange={(event) => {
                 resetRoute();
                 setBetweenFloors(event.target.value as ConnectorPreference);
@@ -268,11 +280,14 @@ const highlightedConnectorId = displayedTransition?.connector_id;
               onClick={postRouteData}
               disabled={!currBuildingId || !chosenEntrance || !chosenRoom || routeLoading}
             >
-              {routeLoading ? "Generating route…" : "Generate path"}
+              {routeLoading ? "Showing route…" : "Show route"}
             </button>
           </div>
 
-          <div className="feedback" aria-live="polite">
+          <div className="feedback">
+            {!currBuildingId && <p className="selection-guidance">Choose a building to continue.</p>}
+            {currBuildingId && !chosenEntrance && <p className="selection-guidance">Choose an entrance to continue.</p>}
+            {currBuildingId && chosenEntrance && !chosenRoom && <p className="selection-guidance">Choose a destination room to continue.</p>}
             {routeLoading && <p className="status-message" role="status">Calculating your route…</p>}
             {routeError && <p className="error-message" role="alert">{routeError}</p>}
             {routeData?.notice && <p className="notice-message" role="status">{routeData.notice}</p>}
@@ -281,34 +296,33 @@ const highlightedConnectorId = displayedTransition?.connector_id;
         </section>
 
         <section className="map-section" aria-labelledby="map-heading">
-          <div className={`map-toolbar${routeData ? " has-route" : ""}`}>
+          <div className="map-toolbar">
             <div className="map-title">
-              <p className="section-kicker">Floor plan</p>
               <h2 id="map-heading">{selectedBuilding?.name ?? "Select a building"}</h2>
               {selectedFloorName && <p className="floor-context">{selectedFloorName}</p>}
             </div>
-            {routeData && <div className="route-floor-nav" aria-label="Route floor navigation">
+            <div className="route-floor-nav" aria-label="Route floor navigation">
               <button
                 type="button"
                 className="route-floor-button"
                 disabled={!routeData || !routeStartFloor}
-                aria-label={`View departure floor${routeStartFloor ? `, ${floorName(routeStartFloor)}` : ''}`}
+                aria-pressed={selectedFloorId === routeStartFloor}
+                aria-label={`View start, ${routeStartFloor ? floorName(routeStartFloor) : 'unavailable'}`}
                 onClick={() => routeStartFloor && setSelectedFloorId(routeStartFloor)}
               >
-                <span>Departure floor</span>
-                <strong>{routeStartFloor ? floorName(routeStartFloor) : '—'}</strong>
+                <span>View start · {routeStartFloor ? floorName(routeStartFloor) : '—'}</span>
               </button>
               <button
                 type="button"
                 className="route-floor-button"
                 disabled={!routeData || !routeDestinationFloor}
-                aria-label={`View arrival floor${routeDestinationFloor ? `, ${floorName(routeDestinationFloor)}` : ''}`}
+                aria-pressed={selectedFloorId === routeDestinationFloor}
+                aria-label={`View destination, ${routeDestinationFloor ? floorName(routeDestinationFloor) : 'unavailable'}`}
                 onClick={() => routeDestinationFloor && setSelectedFloorId(routeDestinationFloor)}
               >
-                <span>Arrival floor</span>
-                <strong>{routeDestinationFloor ? floorName(routeDestinationFloor) : '—'}</strong>
+                <span>View destination · {routeDestinationFloor ? floorName(routeDestinationFloor) : '—'}</span>
               </button>
-            </div>}
+            </div>
             <div className="field floor-field">
               <label htmlFor="floor-select">Displayed floor</label>
               <select
@@ -324,13 +338,16 @@ const highlightedConnectorId = displayedTransition?.connector_id;
 
           <div className="map-view-controls" aria-label="Map view controls">
             <div className="map-legend" aria-label="Map key">
-              <span className="map-legend-item"><i className="map-legend-swatch map-legend-entrance" aria-hidden="true" />Entrances</span>
+              <span className="map-legend-item"><i className="map-legend-swatch map-legend-route" aria-hidden="true" />Route</span>
+              <span className="map-legend-item"><i className="map-legend-swatch map-legend-start" aria-hidden="true" />Start</span>
+              <span className="map-legend-item"><i className="map-legend-swatch map-legend-destination" aria-hidden="true" />Destination</span>
+              <span className="map-legend-item"><i className="map-legend-swatch map-legend-stairs" aria-hidden="true" />Stairs</span>
+              <span className="map-legend-item"><i className="map-legend-swatch map-legend-lift" aria-hidden="true" />Lift</span>
               <span className="map-legend-item"><i className="map-legend-swatch map-legend-door" aria-hidden="true" />Doors</span>
             </div>
             <button type="button" onClick={() => mapViewportRef.current?.zoomIn()} className="map-control" aria-label="Zoom in">+</button>
             <button type="button" onClick={() => mapViewportRef.current?.zoomOut()} className="map-control" aria-label="Zoom out">−</button>
             <button type="button" onClick={() => mapViewportRef.current?.resetView()} className="map-control" aria-label="Reset map view">Reset view</button>
-            <span className="map-control-hint">Ctrl/⌘ + wheel to zoom</span>
           </div>
 
           <MapViewport
@@ -353,8 +370,17 @@ const highlightedConnectorId = displayedTransition?.connector_id;
             )}
           </div>
           </MapViewport>
+          <p className="route-summary" role="status" aria-live="polite">{routeSummaryText ?? '\u00a0'}</p>
         </section>
       </main>
+      <details className="about-panel">
+        <summary>About Room Find</summary>
+        <div className="about-copy">
+          <p>Choose a building, entrance and room to see a route across floors, with an optional lift or stair preference.</p>
+          <p>The interface uses React, TypeScript, Vite and SVG. A Python FastAPI backend serves JSON building data and calculates shortest paths with Dijkstra’s algorithm.</p>
+          <p>Worsley is a photo-derived schematic with approximate geometry, and some room and access details still need verification. A lift preference does not certify a fully accessible route. Room Find does not detect live indoor position, verify measurements or replace production building guidance.</p>
+        </div>
+      </details>
     </div>
   )
 }

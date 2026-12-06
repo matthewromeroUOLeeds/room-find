@@ -126,7 +126,7 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
 
     const door_geometry = doors.map((door) => {
         return <line key={door.room_id} {...openingEnds(door.position, door.orientation)}
-                stroke="blue" strokeWidth={0.2} strokeLinecap='butt'></line>
+                stroke="blue" strokeWidth={0.12} strokeLinecap='butt'></line>
     })
 
     const entrance_geometry = entrances.map((entrance) => {
@@ -236,7 +236,7 @@ const connector_openings = [...stairs, ...lifts].map((connector) => {
     
 
     return (
-        <svg viewBox={`-8 -1 ${width + 14} ${height + 2}`} role="img" aria-label={`Floor plan for ${floorLabel ?? geometry.floor_id}`}>
+        <svg viewBox={`-8 -1 ${width + 14} ${height + 2}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={`Floor plan for ${floorLabel ?? geometry.floor_id}`}>
             <g className="map-corridors">{corridor_polygons}</g>
             {outline_polygon}
             {room_polygons}
