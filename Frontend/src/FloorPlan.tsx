@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { FloorGeometry, Orientation, Point } from '../../Data/src/types';
 import { ENTRANCE_COLOUR, ROOM_HIGHLIGHT } from './colours';
+import { serializeOutline } from './outline';
 
 //End points of an opening (door or entrance) of the given length, centred on its position.
 function openingEnds(point: Point, orientation: Orientation, length = 1) {
@@ -77,9 +78,10 @@ export default function FloorPlan({geometry, highlightRoomId, highlightedConnect
     const { width, height, outline, rooms, corridors, doors, entrances, stairs, lifts } = geometry
 
 
-    const [out_p1, out_p2, out_p3, out_p4] = outline
-    const outline_points = `${out_p1.x},${out_p1.y} ${out_p2.x},${out_p2.y} ${out_p3.x},${out_p3.y} ${out_p4.x},${out_p4.y}`
-    const outline_polygon = <polygon points={outline_points} fill="none" stroke="black" strokeWidth={0.1}></polygon>
+    const outline_points = serializeOutline(outline)
+    const outline_polygon = outline_points
+        ? <polygon points={outline_points} fill="none" stroke="black" strokeWidth={0.1}></polygon>
+        : null
 
     const corridor_polygons = corridors.map((corridor) => {
         const points_arr = corridor.points
